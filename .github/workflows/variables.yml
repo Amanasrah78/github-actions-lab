@@ -21,7 +21,7 @@ jobs:
           echo "step one: Version: $APP_VERSION"
           echo "step one: Build mode: $BUILD_MODE"
           echo "step one: Debug: $DEBUG"
-          export APP_VERSION="3.0.0"
+          echo "APP_VERSION=3.0.0" >> "$GITHUB_ENV"
           echo "$APP_VERSION"
     
       - name: Step Two
