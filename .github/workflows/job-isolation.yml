@@ -8,8 +8,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Display runner hostname
-        run: hostname
+      - name: Display runner identity
+        run: |
+          echo "Hostname:"
+          hostname
+
+          echo "Machine ID:"
+          cat /etc/machine-id
+
+          echo "Boot ID:"
+          cat /proc/sys/kernel/random/boot_id
 
       - name: Create experiment file
         run: |
@@ -21,11 +29,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Display runner hostname
-        run: hostname
+      - name: Display runner identity
+        run: |
+          echo "Hostname:"
+          hostname
 
-      - name: Check directory contents
-        run: ls -la
+          echo "Machine ID:"
+          cat /etc/machine-id
+
+          echo "Boot ID:"
+          cat /proc/sys/kernel/random/boot_id
 
       - name: Read experiment file
         run: cat experiment.txt
