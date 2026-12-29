@@ -1,0 +1,41 @@
+
+name: Dynamic Environment Variables
+
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step One - Export variable
+        run: |
+          export APP_VERSION="1.0.0"
+          echo "Version: $APP_VERSION"
+
+      - name: Step Two - Read exported variable
+        run: echo "Version: $APP_VERSION"
+
+      - name: Step Three - Use GITHUB_ENV
+        run: |
+          echo "APP_VERSION=2.0.0" >> "$GITHUB_ENV"
+          echo "Version: $APP_VERSION"
+
+      - name: Step Four - Read variable
+        run: echo "Version: $APP_VERSION"
+
+      - name: Step Five - Update variable
+        run: |
+          echo "APP_VERSION=3.0.0" >> "$GITHUB_ENV"
+          echo "Version: $APP_VERSION"
+
+      - name: Step Six - Read updated variable
+        run: echo "Version: $APP_VERSION"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step Seven - Read variable
+        run: echo "Version: $APP_VERSION"
