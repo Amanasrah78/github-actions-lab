@@ -1,0 +1,33 @@
+
+name: Multiple Job Dependencies
+
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build application
+        run: |
+          echo "Building application..."
+          sleep 10
+          echo "Build successful"
+
+  security-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run security scan
+        run: |
+          echo "Scanning application..."
+          sleep 20
+          echo "Security scan successful"
+
+  deploy:
+    needs: [build, security-scan]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy application
+        run: echo "Deployment successful"
