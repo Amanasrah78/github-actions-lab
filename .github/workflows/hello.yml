@@ -25,6 +25,9 @@ jobs:
         
       - name: display the current working directory
         run: pwd
+             
+      - name: List directory contents
+        run: ls -la
         
       - name: display python version 
         run: python3 --version
