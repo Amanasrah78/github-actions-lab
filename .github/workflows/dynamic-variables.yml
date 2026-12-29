@@ -14,7 +14,8 @@ jobs:
           echo "Version: $APP_VERSION"
 
       - name: Step Two - Read exported variable
-        run: echo "Version: $APP_VERSION"
+        run: |
+          echo "Version: $APP_VERSION"
 
       - name: Step Three - Use GITHUB_ENV
         run: |
@@ -22,7 +23,8 @@ jobs:
           echo "Version: $APP_VERSION"
 
       - name: Step Four - Read variable
-        run: echo "Version: $APP_VERSION"
+        run: |
+          echo "Version: $APP_VERSION"
 
       - name: Step Five - Update variable
         run: |
@@ -30,7 +32,8 @@ jobs:
           echo "Version: $APP_VERSION"
 
       - name: Step Six - Read updated variable
-        run: echo "Version: $APP_VERSION"
+        run: |
+          echo "Version: $APP_VERSION"
 
   deploy:
     needs: build
@@ -38,4 +41,5 @@ jobs:
 
     steps:
       - name: Step Seven - Read variable
-        run: echo "Version: $APP_VERSION"
+        run: |
+          echo "Version: $APP_VERSION"
