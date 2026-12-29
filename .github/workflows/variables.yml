@@ -33,6 +33,9 @@ jobs:
 
     steps:
       - name: Step Three
+        env:
+          APP_VERSION: "2.2.2" #this is a workspace variable scope. 
+
         run: |
           echo "step three: Version: $APP_VERSION"
           echo "step three: $BUILD_MODE"
