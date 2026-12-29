@@ -25,7 +25,10 @@ jobs:
         
       - name: display the current working directory
         run: pwd
-             
+        
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        
       - name: List directory contents
         run: ls -la
         
