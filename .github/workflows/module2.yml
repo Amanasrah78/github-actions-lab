@@ -29,3 +29,10 @@ jobs:
           python3 --version
           git --version
           bash --version
+          
+      - name: Display Hardware versions
+        run: |
+          nproc
+          free -h
+          df -h
+          lscpu
