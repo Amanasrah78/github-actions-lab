@@ -1,0 +1,39 @@
+
+name: Environment Variables Experiment
+
+on: workflow_dispatch
+
+env:
+  APP_VERSION: "1.0.0" #this is a workspace variable scope. 
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env:
+      BUILD_MODE: release #this is a job variable scope. 
+
+    steps:
+      - name: Step One
+        env:
+          DEBUG: "true" #this is a step variable scope. 
+        run: |
+          echo "step one: Version: $APP_VERSION"
+          echo "step one: Build mode: $BUILD_MODE"
+          echo "step one: Debug: $DEBUG"
+
+      - name: Step Two
+        run: |
+          echo "step two: Version: $APP_VERSION"
+          echo "step two: $BUILD_MODE"
+          echo "step two: $DEBUG"
+
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step Three
+        run: |
+          echo "step three: Version: $APP_VERSION"
+          echo "step three: $BUILD_MODE"
+          echo "step three: $DEBUG"
