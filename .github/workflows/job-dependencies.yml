@@ -22,7 +22,8 @@ jobs:
         run: |
           echo "Scanning application..."
           sleep 20
-          echo "Security scan successful"
+          echo "Critical vulnerability detected"
+          exit 1
 
   deploy:
     needs: [build, security-scan]
