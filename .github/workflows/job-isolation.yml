@@ -1,0 +1,31 @@
+
+name: Job Isolation Experiment
+
+on: workflow_dispatch
+
+jobs:
+  create-file:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display runner hostname
+        run: hostname
+
+      - name: Create experiment file
+        run: |
+          echo "Experiment completed successfully" > experiment.txt
+          ls -la
+          cat experiment.txt
+
+  read-file:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display runner hostname
+        run: hostname
+
+      - name: Check directory contents
+        run: ls -la
+
+      - name: Read experiment file
+        run: cat experiment.txt
