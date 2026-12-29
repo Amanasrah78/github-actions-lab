@@ -16,3 +16,16 @@ jobs:
 
       - name: Display operating system
         run: uname -a
+
+      - name: Display my name
+        run: echo "Ahmed Manasrah"
+        
+      - name: display username
+        run: whoami
+        
+      - name: display the current working directory
+        run: pwd
+        
+      - name: display python version 
+        run: python3 --version
+    
