@@ -32,3 +32,22 @@ jobs:
     steps:
       - name: Deploy application
         run: echo "Deployment successful"
+
+
+  failure-report:
+    needs: [build, security-scan]
+    if: failure()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Report failure
+        run: echo "Pipeline failed. Investigation required."
+
+  final-report:
+    needs: [build, security-scan, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate final report
+        run: echo "Pipeline execution completed."
