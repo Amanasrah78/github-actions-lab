@@ -1,0 +1,31 @@
+
+name: Module 2 - Workflow Syntax
+
+on: workflow_dispatch
+
+jobs:
+  system-info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Display system information
+        run: |
+          echo "System Information"
+          whoami
+          pwd
+          uname -a
+
+      - name: Display repository information
+        run: |
+          echo "Repository Files"
+          ls -la
+          cat README.md
+
+      - name: Display software versions
+        run: |
+          python3 --version
+          git --version
+          bash --version
