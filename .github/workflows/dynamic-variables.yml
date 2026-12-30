@@ -34,6 +34,15 @@ jobs:
       - name: Step Six - Read updated variable
         run: |
           echo "Version: $APP_VERSION"
+      - name: Set persistent variable
+        run: |
+          export APP_VERSION="4.0.0"
+          echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          echo "Version: $APP_VERSION"
+          
+      - name: Step seven - Read updated variable
+        run: |
+          echo "Version: $APP_VERSION"    
 
   deploy:
     needs: build
