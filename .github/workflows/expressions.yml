@@ -1,0 +1,54 @@
+
+name: Expression Functions
+
+on: workflow_dispatch
+
+env:
+  APP_VERSION: "3.0.0"
+  TEST_COUNT: "25"
+
+jobs:
+  expression-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Comparison operators
+        run: |
+          echo "Equal: ${{ 5 == 5 }}"
+          echo "Not equal: ${{ 5 != 3 }}"
+          echo "Greater than: ${{ 10 > 5 }}"
+          echo "AND: ${{ true && false }}"
+          echo "OR: ${{ true || false }}"
+
+      - name: String functions
+        run: |
+          echo "Contains: ${{ contains('GitHub Actions', 'actions') }}"
+          echo "Starts with: ${{ startsWith('feature/login', 'feature/') }}"
+          echo "Ends with: ${{ endsWith('report.pdf', '.pdf') }}"
+
+      - name: Format function
+        run: |
+          echo "${{ format('Application version is {0}', env.APP_VERSION) }}"
+
+      - name: JSON conversion
+        run: |
+          echo "Test count greater than 20: ${{ fromJSON(env.TEST_COUNT) > 20 }}"
+
+      - name: Hash repository file
+        run: |
+          echo "README hash: ${{ hashFiles('README.md') }}"
+
+      - name: Hash non-existing file
+        run: |
+          echo "Missing file hash: ${{ hashFiles('missing-file.txt') }}"
+
+      - name: Main branch only
+        if: ${{ github.ref_name == 'main' }}
+        run: echo "Running on main branch"
+
+      - name: Feature branch only
+        if: ${{ startsWith(github.ref_name, 'feature/') }}
+        run: echo "Running on feature branch"
