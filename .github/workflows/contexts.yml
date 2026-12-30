@@ -44,3 +44,11 @@ jobs:
           echo "Branch: $GITHUB_REF_NAME"
           echo "Actor: $GITHUB_ACTOR"
           echo "Runner OS: $RUNNER_OS"
+
+      - name: Extended variables using context 
+        run: |
+          echo "Workflow name: ${{ github.workflow }}"
+          echo "Workflow run identifier: ${{ github.run_id }}"
+          echo "Workflow run number: ${{ github.run_number }}"
+          echo "Workflow run attempt: ${{ github.run_attempt }}"
+          echo "Repository owner: ${{ github.repository_owner }}"
