@@ -1,0 +1,42 @@
+
+name: Pull Request Experiment
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-information:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display pull request information
+        env:
+          PR_ACTION: ${{ github.event.action }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+          BASE_BRANCH: ${{ github.base_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Activity: $PR_ACTION"
+          echo "Head branch: $HEAD_BRANCH"
+          echo "Base branch: $BASE_BRANCH"
+          echo "PR number: $PR_NUMBER"
+          echo "Git reference: $GITHUB_REF"
+
+      - name: New pull request
+        if: ${{ github.event.action == 'opened' }}
+        run: echo "New pull request created"
+
+      - name: Pull request updated
+        if: ${{ github.event.action == 'synchronize' }}
+        run: echo "New commits detected"
+
+      - name: Pull request merged
+        if: ${{ github.event.action == 'closed' && github.event.pull_request.merged == true }}
+        run: echo "Pull request successfully merged"
