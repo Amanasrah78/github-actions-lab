@@ -1,0 +1,32 @@
+
+name: Workflow Trigger Experiment
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  event-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Display event information
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Actor: $GITHUB_ACTOR"
+          echo "Commit: $GITHUB_SHA"
+
+      - name: Automatic execution
+        if: ${{ github.event_name == 'push' }}
+        run: echo "Automatically triggered by push"
+
+      - name: Manual execution
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo "Manually triggered by user"
