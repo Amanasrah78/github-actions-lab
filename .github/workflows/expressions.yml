@@ -63,5 +63,5 @@ jobs:
         run: echo "security score is less than 80"
         
       - name: format version and Security score check 
-        run: echo "${{ format('application vesion and score is {0}',env.SECURITY_SCORE) }}"
+        run: echo "${{ format('application vesion {0} and score is {1}',env.APP_VERSION,env.SECURITY_SCORE) }}"
         
