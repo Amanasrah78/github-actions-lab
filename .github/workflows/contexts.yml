@@ -1,0 +1,46 @@
+
+name: Expressions and Contexts
+
+on: workflow_dispatch
+
+env:
+  APP_VERSION: "1.0.0"
+
+jobs:
+  context-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display GitHub context
+        env:
+          ACTOR: ${{ github.actor }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          echo "Actor: $ACTOR"
+          echo "Repository: $REPOSITORY"
+          echo "Branch: $BRANCH"
+          echo "Event: $EVENT"
+          echo "Commit: $COMMIT"
+
+      - name: Display runner context
+        env:
+          OS: ${{ runner.os }}
+          ARCH: ${{ runner.arch }}
+        run: |
+          echo "Operating system: $OS"
+          echo "Architecture: $ARCH"
+
+      - name: Display environment variable
+        run: |
+          echo "Using shell: $APP_VERSION"
+          echo "Using context: ${{ env.APP_VERSION }}"
+
+      - name: Display default environment variables
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Actor: $GITHUB_ACTOR"
+          echo "Runner OS: $RUNNER_OS"
