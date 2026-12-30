@@ -1,0 +1,33 @@
+
+name: Branch and Path Filters
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+    paths:
+      - '**/*.py'
+      - 'src/**'
+      - '!src/experimental/**'
+
+  workflow_dispatch:
+
+jobs:
+  filter-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Display event details
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+
+      - name: Execute tests
+        run: |
+          echo "Source code changed"
+          echo "Running simulated tests..."
