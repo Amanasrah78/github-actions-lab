@@ -6,6 +6,7 @@ on: workflow_dispatch
 env:
   APP_VERSION: "3.0.0"
   TEST_COUNT: "25"
+  SECURITY_SCORE: "85"
 
 jobs:
   expression-demo:
@@ -52,3 +53,15 @@ jobs:
       - name: Feature branch only
         if: ${{ startsWith(github.ref_name, 'feature/') }}
         run: echo "Running on feature branch"
+        
+      - name: Security score check at least 80
+        if: ${{env.SECURITY_SCORE >=80 }}
+        run: echo "security score is at least 80"
+        
+      - name: Security score check below 80 
+        if: ${{env.SECURITY_SCORE < 80 }}
+        run: echo "security score is less than 80"
+        
+      - name: format version and Security score check 
+        run: echo "${{ format('application vesion and score is {0}',env.SECURITY_SCORE) }}"
+        
