@@ -1,0 +1,30 @@
+
+name: Repository Configuration Variables
+
+on: workflow_dispatch
+
+env:
+  SECURITY_SCORE: "85"
+
+jobs:
+  configuration-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display repository variables
+        env:
+          VERSION: ${{ vars.APP_VERSION }}
+          THRESHOLD: ${{ vars.SECURITY_THRESHOLD }}
+          DEPLOY: ${{ vars.DEPLOY_ENABLED }}
+        run: |
+          echo "Application version: $VERSION"
+          echo "Security threshold: $THRESHOLD"
+          echo "Deployment enabled: $DEPLOY"
+
+      - name: Evaluate security policy
+        if: ${{ fromJSON(env.SECURITY_SCORE) >= fromJSON(vars.SECURITY_THRESHOLD) }}
+        run: echo "Security policy passed"
+
+      - name: Deploy application
+        if: ${{ vars.DEPLOY_ENABLED == 'true' && fromJSON(env.SECURITY_SCORE) >= fromJSON(vars.SECURITY_THRESHOLD) }}
+        run: echo "Deployment authorized"
